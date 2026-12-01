@@ -1,0 +1,8 @@
+{
+  "name": "charoen-enterprises-dairy-secure",
+  "version": "8.0.0",
+  "private": true,
+  "description": "Server-backed Charoen Enterprises dairy management system with department-scoped permissions",
+  "scripts": {"start": "node server.js"},
+  "engines": {"node": ">=18"}
+}
