@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charoen Enterprises — 25-Cow Dairy Management System (v4)</title>
+  <style>
+    :root {
+      --emerald-950: #022c22;
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --amber-400: #fbbf24;
+      --amber-100: #fef3c7;
+      --amber-800: #92400e;
+      --rose-600: #e11d48;
+      --rose-100: #ffe4e6;
+      --rose-800: #9f1239;
+      --indigo-700: #4338ca;
+      --indigo-100: #e0e7ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--slate-50); color: var(--slate-800); line-height: 1.45; }
+    .container { max-width: 1320px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 18px; }
+    header { background: var(--emerald-900); color: #fff; border-radius: 16px; padding: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+    .badge-green { background: var(--emerald-500); color: var(--emerald-950); font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; text-transform: uppercase; }
+    .sub-badge { color: #a7f3d0; font-size: 12px; }
+    header h1 { font-size: 24px; font-weight: 800; }
+    header p { color: #a7f3d0; font-size: 13px; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn { border: none; border-radius: 10px; padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: 0.15s; }
+    .btn-amber { background: var(--amber-400); color: var(--slate-900); }
+    .btn-amber:hover { background: #f59e0b; }
+    .btn-emerald { background: var(--emerald-700); color: #fff; }
+    .btn-emerald:hover { background: var(--emerald-800); }
+    .btn-bright { background: var(--emerald-500); color: var(--emerald-950); width: 100%; justify-content: center; padding: 11px; font-size: 13px; }
+    .btn-dark { background: var(--slate-800); color: #fff; }
+    .btn-indigo { background: var(--indigo-700); color: #fff; }
+    .btn-rose { background: var(--rose-600); color: #fff; }
+    select, input { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; font-size: 13px; background: #fff; color: var(--slate-900); }
+    .card { background: #fff; border-radius: 16px; padding: 18px; border: 1px solid var(--slate-200); box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .advisory-banner { border-left: 7px solid var(--emerald-700); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .advisory-banner.loss { border-left-color: var(--rose-600); }
+    .pill { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; text-transform: uppercase; display: inline-block; }
+    .pill-green { background: var(--emerald-100); color: var(--emerald-800); }
+    .pill-rose { background: var(--rose-100); color: var(--rose-800); }
+    .pill-amber { background: var(--amber-100); color: var(--amber-800); }
+    .pill-indigo { background: var(--indigo-100); color: var(--indigo-700); }
+    .adv-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 12px; padding: 12px 16px; min-width: 260px; font-size: 12px; }
+    .adv-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
+    .adv-row.total { border-top: 1px solid var(--slate-200); padding-top: 6px; margin-top: 6px; font-size: 13px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .kpi-card p.label { font-size: 11px; font-weight: 700; color: var(--slate-500); text-transform: uppercase; }
+    .kpi-card p.val { font-size: 23px; font-weight: 800; margin: 4px 0; color: var(--slate-900); }
+    .kpi-card p.sub { font-size: 12px; color: var(--slate-600); }
+    .main-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; }
+    @media (max-width: 980px) { .main-grid { grid-template-columns: 1fr; } }
+    .col-stack { display: flex; flex-direction: column; gap: 18px; }
+    h2.sec-title { font-size: 16px; font-weight: 800; color: var(--slate-900); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; background: var(--slate-50); padding: 12px; border-radius: 12px; border: 1px solid var(--slate-200); margin-bottom: 14px; }
+    .table-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; border: 1px solid var(--slate-200); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th { background: var(--slate-100); color: var(--slate-600); font-size: 11px; text-transform: uppercase; padding: 9px 10px; position: sticky; top: 0; }
+    td { padding: 8px 10px; border-bottom: 1px solid var(--slate-100); }
+    .text-right { text-align: right; }
+    .text-green { color: var(--emerald-700); font-weight: 700; }
+    .text-rose { color: var(--rose-600); font-weight: 700; }
+    .wa-card { background: var(--emerald-950); color: #fff; border-radius: 16px; padding: 18px; }
+    .wa-pre { background: var(--emerald-900); border: 1px solid var(--emerald-700); border-radius: 12px; padding: 12px; font-family: monospace; font-size: 12px; white-space: pre-wrap; color: #ecfdf5; margin: 10px 0 14px; line-height: 1.45; }
+    .doc-box { border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; background: #fff; margin-top: 12px; }
+    .doc-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--slate-200); padding-bottom: 12px; margin-bottom: 12px; }
+    .doc-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: var(--slate-50); padding: 10px; border-radius: 8px; font-size: 12px; margin-bottom: 12px; }
+    .sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; border-top: 1px solid var(--slate-200); padding-top: 14px; margin-top: 14px; font-size: 12px; }
+    .sig-line { border-bottom: 1px dashed #94a3b8; height: 24px; width: 180px; margin-bottom: 4px; }
+    .expense-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--slate-100); font-size: 13px; }
+    .expense-row input { width: 105px; text-align: right; font-weight: 700; padding: 5px 8px; }
+    .feed-item { padding: 10px; border-radius: 10px; background: var(--slate-50); border: 1px solid var(--slate-200); margin-bottom: 8px; font-size: 12px; }
+    .bar-bg { background: var(--slate-200); height: 7px; border-radius: 999px; margin-top: 6px; overflow: hidden; }
+    .bar-fill { background: var(--emerald-700); height: 100%; }
+    .bar-fill.low { background: var(--rose-600); }
+    canvas { width: 100%; height: 230px; display: block; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none; align-items: center; justify-content: center; z-index: 50; }
+    .modal { background: #fff; border-radius: 16px; padding: 22px; max-width: 360px; width: 92%; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+    @media print {
+      body * { visibility: hidden; }
+      #printableDoc, #printableDoc * { visibility: visible; }
+      #printableDoc { position: absolute; left: 0; top: 0; width: 100%; border: none; }
+      .no-print { display: none !important; }
+    }
+
+    /* Dashboard refresh: compact command bar, section navigation and responsive panels */
+    body { background: #eef4f2; }
+    .container { max-width: 1500px; gap: 14px; }
+    header { border-radius: 18px; background: linear-gradient(115deg,#022c22,#047857); }
+    .dashboard-shell { display:grid; grid-template-columns: 220px minmax(0,1fr); gap:16px; align-items:start; }
+    .side-nav { position:sticky; top:12px; display:flex; flex-direction:column; gap:7px; padding:14px; background:#fff; border:1px solid var(--slate-200); border-radius:16px; box-shadow:0 4px 18px rgba(15,23,42,.05); }
+    .side-nav strong { font-size:11px; color:var(--slate-500); text-transform:uppercase; letter-spacing:.08em; padding:4px 8px 8px; }
+    .side-nav button { text-align:left; border:0; border-radius:9px; padding:10px 11px; background:transparent; color:var(--slate-800); font-weight:700; cursor:pointer; }
+    .side-nav button:hover,.side-nav button.active { background:#d1fae5; color:#065f46; }
+    .dashboard-content { min-width:0; display:flex; flex-direction:column; gap:14px; }
+    .dashboard-content .main-grid { grid-template-columns:minmax(0,2fr) minmax(280px,1fr); }
+    .kpi-grid { grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); }
+    .section-hidden { display:none !important; }
+    #secHR .form-grid { margin-top:10px; }
+    .access-note { background:#eff6ff; border:1px solid #bfdbfe; color:#1e40af; padding:10px 12px; border-radius:10px; font-size:12px; margin-bottom:12px; }
+    @media(max-width:850px) { .dashboard-shell { grid-template-columns:1fr; } .side-nav { position:static; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } .side-nav strong { grid-column:1/-1; } .dashboard-content .main-grid { grid-template-columns:1fr; } }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="badges">
+          <span class="badge-green">Kenya Operations (25 Cows)</span>
+          <span class="sub-badge">KES 60 / Liter | M-Pesa & WhatsApp: 0725411407</span>
+        </div>
+        <h1>Charoen Enterprises</h1>
+        <p>25-Cow Dairy Management, Cow Profit Ranking, Billing & Automated Advisory</p>
+      </div>
+      <div class="header-actions">
+        <a id="autoAdviceLink" href="#" target="_blank" class="btn btn-amber">Get Automated Profit Advice (WhatsApp)</a>
+        <button id="archiveAction" onclick="archiveToday()" class="btn btn-emerald">Archive Day</button>
+        <button id="exportAction" onclick="exportCSV()" class="btn btn-dark">Export CSV</button>
+        <button id="resetAction" onclick="resetAllData()" class="btn btn-rose">Reset</button>
+        <select id="roleSelect" disabled title="Role is assigned by HR; cannot be changed here">
+          <option value="owner">Owner (Full Access)</option>
+          <option value="manager">Farm Manager</option>
+          <option value="milker">Milking Staff (Open)</option>
+          <option value="vet">Vet & Breeding Dept (Open)</option>
+          <option value="supplies">Supplies & Dispatch</option>
+          <option value="hr">HR Department</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="dashboard-shell">
+      <nav class="side-nav" aria-label="Dashboard sections">
+        <strong>Workspace</strong>
+        <button type="button" onclick="showDashboardSection('overview',this)" class="active">Overview</button>
+        <button type="button" onclick="showDashboardSection('secMilking',this)">Milking & Herd</button>
+        <button type="button" onclick="showDashboardSection('secSupplies',this)">Supplies & Dispatch</button>
+        <button type="button" onclick="showDashboardSection('secChart',this)">Production Reports</button>
+        <button type="button" onclick="showDashboardSection('secFinance',this)">Finance</button>
+        <button type="button" onclick="showDashboardSection('secFeed',this)">Feed & Vet Alerts</button>
+        <button type="button" onclick="showDashboardSection('secHR',this)">HR & Access Control</button>
+      </nav>
+      <main class="dashboard-content">
+    <!-- Live Profitability Banner -->
+    <section id="secAdvisory" class="card advisory-banner">
+      <div style="flex:1; min-width:260px;">
+        <span id="profitBadge" class="pill pill-green">PROFITABLE OPERATION</span>
+        <h2 id="adviceHeadline" style="font-size:18px; margin:6px 0;">Daily Net Profit: +KES 7,120</h2>
+        <p id="adviceDetail" style="font-size:13px; color:var(--slate-600);"></p>
+      </div>
+      <div class="adv-box">
+        <div class="adv-row"><span>Daily Gross Revenue:</span><strong id="advRev" class="text-green">KES 18,720</strong></div>
+        <div class="adv-row"><span>Daily Operating Cost:</span><strong id="advCost" class="text-rose">KES 11,600</strong></div>
+        <div class="adv-row"><span>Breakeven Yield:</span><strong id="advBreakeven">193.3 L / day</strong></div>
+        <div class="adv-row total"><span>Est. Monthly Net Profit:</span><strong id="advMonthly" style="color:var(--indigo-700);">KES 213,600</strong></div>
+      </div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section id="kpiOverview" class="kpi-grid">
+      <div class="card kpi-card">
+        <p class="label">25-Cow Herd Status</p>
+        <p class="val" id="kpiHerdStatus">20 Milking | 3 Dry</p>
+        <p class="sub" id="kpiWithdrawal">2 Cows in KDB Withdrawal Lock</p>
+      </div>
+      <div class="card kpi-card">
+        <p class="label">Today's Total Yield</p>
+        <p class="val text-green" id="kpiLiters">312.0 L</p>
+        <p class="sub" id="kpiAvg">Avg: 15.6 L / milking cow</p>
+      </div>
+      <div class="card kpi-card">
+        <p class="label">Gross Daily Value (@ KES 60)</p>
+        <p class="val" id="kpiRevenue">KES 18,720</p>
+        <p class="sub">M-Pesa Settlement: 0725411407</p>
+      </div>
+      <div class="card kpi-card">
+        <p class="label">Top Profitable Cow Today</p>
+        <p class="val" style="color:var(--indigo-700);" id="kpiTopCow">KE-01 Bella</p>
+        <p class="sub" id="kpiTopCowSub">+KES 790 net over feed cost</p>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <div class="col-stack">
+        <!-- 1. Milking Log & 25-Cow Profit Ranking -->
+        <section id="secMilking" class="card">
+          <h2 class="sec-title">
+            <span>1. Per-Cow Milking Log & Individual Cow Profitability (25 Cows)</span>
+            <span class="pill pill-green">KES 60 / Liter</span>
+          </h2>
+          <form onsubmit="addMilkingRecord(event)" class="form-grid">
+            <select id="cowSelect" required onchange="updateSelectedCowBreed()"></select>
+            <input id="breedDisplay" type="text" placeholder="Cow breed (automatic)" readonly />
+            <input id="milkingDate" type="date" required />
+            <select id="sessionSelect">
+              <option value="Morning (5 AM)">Morning (5 AM)</option>
+              <option value="Midday (1 PM)">Midday (1 PM)</option>
+              <option value="Evening (6 PM)">Evening (6 PM)</option>
+            </select>
+            <input id="litersInput" type="number" step="0.1" min="0.5" max="60" placeholder="Liters (e.g. 17.5)" required />
+            <select id="milkerSelect">
+              <option value="Peter Kamau">Peter Kamau</option>
+              <option value="John Ochieng">John Ochieng</option>
+              <option value="Mary Wanjiku">Mary Wanjiku</option>
+              <option value="David Kiprop">David Kiprop</option>
+            </select>
+            <button type="submit" class="btn btn-emerald" style="justify-content:center;">Save Milking</button>
+          </form>
+          <div class="kpi-card" style="margin:12px 0; padding:12px; background:var(--emerald-100); border-radius:10px;">
+            <strong>Daily milk collected: <span id="dailyMilkTotal">0.0 L</span></strong>
+            <span id="dailyMilkDate" style="margin-left:8px; color:var(--slate-600);"></span>
+          </div>
+          <div class="table-wrap" style="margin-bottom:14px;">
+            <table>
+              <thead><tr><th>Date</th><th>Session</th><th>Cow</th><th>Breed</th><th class="text-right">Milk (L)</th><th>Milker</th></tr></thead>
+              <tbody id="milkingLogBody"></tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank & Cow</th>
+                  <th>Breed</th>
+                  <th>Status / Vet & AI</th>
+                  <th class="text-right">Yield (L)</th>
+                  <th class="text-right">Rev (KES)</th>
+                  <th class="text-right">Feed (KES)</th>
+                  <th class="text-right">Cow Net</th>
+                  <th>Milker</th>
+                </tr>
+              </thead>
+              <tbody id="herdTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 2. Supplies & Dispatch Document Generator -->
+        <section id="secSupplies" class="card">
+          <h2 class="sec-title">
+            <span>2. Supplies & Dispatch Documents (Invoice / Delivery Note / Receipt)</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" onclick="window.print()" class="btn btn-dark">Print / Save PDF</button>
+              <button type="button" onclick="sendDocWhatsApp()" class="btn btn-emerald">WhatsApp Doc</button>
+            </div>
+          </h2>
+
+          <div class="form-grid">
+            <div>
+              <label style="font-size:11px; font-weight:700;">Document Type</label>
+              <select id="docType" onchange="saveAndRenderDoc()" style="width:100%; margin-top:4px;">
+                <option value="TAX INVOICE">Tax Invoice</option>
+                <option value="DELIVERY NOTE">Delivery Note</option>
+                <option value="OFFICIAL RECEIPT">Official Payment Receipt</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:11px; font-weight:700;">Client / Co-op Name</label>
+              <input id="docClient" type="text" oninput="saveAndRenderDoc()" style="width:100%; margin-top:4px;" />
+            </div>
+            <div>
+              <label style="font-size:11px; font-weight:700;">Client Phone / Vehicle</label>
+              <input id="docRef" type="text" oninput="saveAndRenderDoc()" style="width:100%; margin-top:4px;" />
+            </div>
+            <div>
+              <label style="font-size:11px; font-weight:700;">M-Pesa / Payment Ref</label>
+              <input id="docMpesaRef" type="text" oninput="saveAndRenderDoc()" style="width:100%; margin-top:4px;" />
+            </div>
+          </div>
+
+          <form onsubmit="addDocItem(event)" class="form-grid">
+            <select id="presetItem" onchange="fillPresetItem()">
+              <option value="">-- Quick Supply Item --</option>
+              <option value="Fresh Raw Chilled Milk (Grade A)|60">Fresh Raw Milk (KES 60/L)</option>
+              <option value="Boma Rhodes Hay Bales|350">Boma Rhodes Hay (KES 350/Bale)</option>
+              <option value="Chaffed Maize Silage (per Kg)|12">Maize Silage (KES 12/Kg)</option>
+              <option value="Organic Farmyard Manure (50kg Bag)|250">Organic Manure (KES 250/Bag)</option>
+              <option value="In-Calf Friesian Heifer|145000">Friesian Heifer (KES 145,000)</option>
+            </select>
+            <input id="itemDesc" type="text" placeholder="Item Description" required />
+            <input id="itemQty" type="number" step="0.1" min="0.1" placeholder="Qty" required />
+            <input id="itemPrice" type="number" step="0.01" min="0" placeholder="Unit Price (KES)" required />
+            <button type="submit" class="btn btn-indigo" style="justify-content:center;">+ Add Line</button>
+          </form>
+
+          <div id="printableDoc" class="doc-box">
+            <div class="doc-header">
+              <div>
+                <h3 style="font-size:20px; font-weight:900; color:var(--emerald-900);">CHAROEN ENTERPRISES</h3>
+                <p style="font-size:12px; color:var(--slate-600);">Dairy Farming, Fresh Milk & Agribusiness Supplies — Kenya</p>
+                <p style="font-size:12px; color:var(--slate-600);">Tel / WhatsApp / M-Pesa: <strong>0725411407 (+254 725 411 407)</strong></p>
+              </div>
+              <div style="text-align:right;">
+                <span id="previewDocTitle" style="background:var(--emerald-900); color:#fff; padding:4px 10px; border-radius:6px; font-size:12px; font-weight:800;">TAX INVOICE</span>
+                <p id="previewDocNo" style="font-size:12px; font-family:monospace; margin-top:5px;">Doc #: CE-2026-1048</p>
+                <p id="previewDocDate" style="font-size:12px; color:var(--slate-500);"></p>
+              </div>
+            </div>
+
+            <div class="doc-meta">
+              <div>
+                <span style="font-size:10px; font-weight:800; color:var(--slate-500); text-transform:uppercase;">Recipient / Buyer:</span>
+                <p id="previewClient" style="font-weight:800; font-size:14px; margin-top:2px;"></p>
+                <p id="previewRef" style="color:var(--slate-600);"></p>
+              </div>
+              <div style="text-align:right;">
+                <span style="font-size:10px; font-weight:800; color:var(--slate-500); text-transform:uppercase;">Payment & Quality:</span>
+                <p id="previewMpesa" style="font-weight:700; color:var(--emerald-800); margin-top:2px;"></p>
+                <p style="color:var(--slate-600);">KDB Grade A Raw Milk Standard</p>
+              </div>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Description</th>
+                  <th class="text-right">Qty</th>
+                  <th class="text-right doc-price-col">Unit Price (KES)</th>
+                  <th class="text-right doc-price-col">Total (KES)</th>
+                  <th class="no-print" style="text-align:center;">Remove</th>
+                </tr>
+              </thead>
+              <tbody id="docItemsBody"></tbody>
+            </table>
+
+            <div id="docTotalsBlock" style="display:flex; justify-content:flex-end; margin-top:12px; border-top:1px solid var(--slate-200); padding-top:10px;">
+              <div style="width:240px; font-size:13px;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Subtotal:</span><span id="docSubtotal">KES 0</span></div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Dairy VAT (0%):</span><span>KES 0</span></div>
+                <div style="display:flex; justify-content:space-between; font-weight:800; font-size:15px; color:var(--emerald-900); border-top:1px solid var(--slate-200); padding-top:6px;">
+                  <span id="docTotalLabel">Total Due:</span>
+                  <span id="docGrandTotal">KES 0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sig-grid">
+              <div>
+                <strong>Dispatched By (Charoen Enterprises):</strong>
+                <div class="sig-line"></div>
+                <span>Authorized Signature & Stamp</span>
+              </div>
+              <div>
+                <strong>Received By (Client / Transporter):</strong>
+                <div class="sig-line"></div>
+                <span>Name, ID / Phone & Signature</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Offline Production vs Breakeven Line Graph & Historical Archive -->
+        <section id="secChart" class="card">
+          <h2 class="sec-title">
+            <span>3. Production Trend vs. Breakeven Line & Historical Log</span>
+            <span style="font-size:12px; color:var(--slate-500);">Green: Actual Yield (L) | Red Dashed: Breakeven</span>
+          </h2>
+          <canvas id="productionCanvas" width="760" height="230"></canvas>
+          <div id="archiveList" style="margin-top:12px; font-size:12px; color:var(--slate-600);"></div>
+        </section>
+      </div>
+
+      <div class="col-stack">
+        <!-- Owner WhatsApp & Automated Advice -->
+        <section id="secWhatsapp" class="wa-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2 style="font-size:16px; font-weight:800;">Owner WhatsApp & Advice</h2>
+            <span class="badge-green">0725411407</span>
+          </div>
+          <p style="font-size:12px; color:#a7f3d0; margin-top:4px;">Live herd profit verdict, top/bottom cow alert, and actionable recommendations.</p>
+          <pre id="whatsappPreview" class="wa-pre"></pre>
+          <button onclick="sendWhatsApp()" class="btn btn-bright">Send Live Report & Advice to 0725411407</button>
+        </section>
+
+        <!-- Editable Daily Operating Costs -->
+        <section id="secFinance" class="card">
+          <h2 class="sec-title">
+            <span>4. Editable Daily Costs (KES)</span>
+            <span class="pill pill-green">M-Pesa: 0725411407</span>
+          </h2>
+          <p style="font-size:12px; color:var(--slate-500); margin-bottom:8px;">Edit daily expenses below to recalculate profit & breakeven automatically.</p>
+          <div class="expense-row">
+            <span>Dairy Meal, Hay & Silage</span>
+            <input id="costFeed" type="number" min="0" step="50" onchange="updateCosts()" />
+          </div>
+          <div class="expense-row">
+            <span>Farm Staff Payroll (4 Staff)</span>
+            <input id="costLabor" type="number" min="0" step="50" onchange="updateCosts()" />
+          </div>
+          <div class="expense-row">
+            <span>Vet, AI & Acaricide Spray</span>
+            <input id="costVet" type="number" min="0" step="50" onchange="updateCosts()" />
+          </div>
+          <div class="expense-row" style="border-bottom:none;">
+            <span>Cooling, Water & Power</span>
+            <input id="costUtils" type="number" min="0" step="50" onchange="updateCosts()" />
+          </div>
+        </section>
+
+        <!-- Feed & Stores Stock -->
+        <section id="secFeed" class="card">
+          <h2 class="sec-title">5. Feed & Veterinary Alerts</h2>
+          <div class="feed-item">
+            <div style="display:flex; justify-content:space-between; font-weight:700;">
+              <span>Dairy Meal (18% CP)</span>
+              <span style="color:var(--amber-800);">420 kg (6 days left)</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:32%;"></div></div>
+          </div>
+          <div class="feed-item">
+            <div style="display:flex; justify-content:space-between; font-weight:700;">
+              <span>Boma Rhodes Hay & Silage</span>
+              <span class="text-green">185 Bales / 3.4T (22 days)</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:76%;"></div></div>
+          </div>
+          <div class="feed-item" style="background:var(--rose-100); border-color:#fecdd3;">
+            <div style="display:flex; justify-content:space-between; font-weight:700; color:var(--rose-800);">
+              <span>Maclik Super Mineral Lick</span>
+              <span>14 kg — REORDER NOW</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill low" style="width:14%;"></div></div>
+          </div>
+          <div class="feed-item" style="background:var(--amber-100); border-color:#fde68a;">
+            <strong style="color:var(--amber-800);">KDB Withdrawal & Calving Watch:</strong>
+            <p style="margin-top:3px; color:var(--slate-800);">KE-05 Furaha & KE-18 Tausi in antibiotic lock (discard milk). KE-22 Almasi due to calve in 12 days.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section id="secHR" class="card">
+      <h2 class="sec-title"><span>6. Human Resources & Role-Based Access</span><span class="pill pill-indigo">HR Department</span></h2>
+      <div class="access-note">HR assigns each employee a department role. The role controls which sections appear after sign-in. Only the Owner and Farm Manager can view every system section.</div>
+      <form class="form-grid" onsubmit="addEmployee(event)">
+        <input id="hrEmployeeName" placeholder="Employee full name" required />
+        <input id="hrEmployeeId" placeholder="Staff ID (optional)" />
+        <select id="hrDepartment" required>
+          <option value="Milking">Milking</option><option value="Veterinary">Veterinary & Breeding</option>
+          <option value="Supplies">Supplies & Dispatch</option><option value="Finance">Finance</option>
+          <option value="Human Resources">Human Resources</option><option value="Management">Management</option>
+        </select>
+        <select id="hrRole" required>
+          <option value="milker">Milking Staff</option><option value="vet">Vet & Breeding</option>
+          <option value="supplies">Supplies & Dispatch</option><option value="finance">Finance Officer</option>
+          <option value="hr">HR Officer</option><option value="manager">Farm Manager</option>
+          <option value="owner">Owner</option>
+        </select>
+        <button class="btn btn-emerald" type="submit">Add / Assign Employee</button>
+      </form>
+      <div class="table-wrap"><table><thead><tr><th>Staff ID</th><th>Employee</th><th>Department</th><th>Assigned Role</th><th>Access Level</th><th>Action</th></tr></thead><tbody id="hrEmployeesBody"></tbody></table></div>
+      <hr style="margin:20px 0;border:0;border-top:1px solid #e2e8f0;">
+      <h3 style="font-size:14px;margin-bottom:10px;">Secure Staff Accounts</h3>
+      <form class="form-grid" onsubmit="createSecureUser(event)">
+        <input id="accountName" placeholder="Employee full name" required />
+        <input id="accountUsername" placeholder="Login username" required minlength="3" />
+        <input id="accountPassword" type="password" placeholder="Temporary password (12+ characters)" required minlength="12" />
+        <select id="accountRole"><option value="milker">Milking Staff</option><option value="vet">Vet & Breeding</option><option value="supplies">Supplies & Dispatch</option><option value="finance">Finance Officer</option><option value="hr">HR Officer</option><option value="manager">Farm Manager (Owner only)</option><option value="owner">Owner (Owner only)</option></select>
+        <button class="btn btn-emerald" type="submit">Create Secure Login</button>
+      </form>
+      <div class="table-wrap"><table><thead><tr><th>Username</th><th>Name</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody id="secureUsersBody"></tbody></table></div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;"><button class="btn btn-dark" onclick="loadSecureUsers();return false;">Refresh Accounts</button><button class="btn btn-indigo" onclick="viewAudit();return false;">View Audit Log</button></div>
+      <div id="auditPanel" class="table-wrap" style="display:none;margin-top:12px;"><table><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Details</th></tr></thead><tbody id="auditBody"></tbody></table></div>
+    </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- PIN Lock Modal -->
+  <div id="pinModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 style="font-size:17px; font-weight:800; margin-bottom:6px;">Role Access Verification</h3>
+      <p id="pinPromptText" style="font-size:12px; color:var(--slate-600); margin-bottom:12px;">Enter PIN to unlock department access.</p>
+      <input id="pinInput" type="password" maxlength="6" placeholder="Enter PIN" style="width:100%; text-align:center; font-size:16px; letter-spacing:4px; margin-bottom:12px;" />
+      <div style="display:flex; gap:8px;">
+        <button onclick="cancelPin()" class="btn btn-dark" style="flex:1; justify-content:center;">Cancel</button>
+        <button onclick="verifyPin()" class="btn btn-emerald" style="flex:1; justify-content:center;">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="secureLogin" style="position:fixed;inset:0;background:#022c22;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;">
+    <form id="secureLoginForm" style="background:white;padding:26px;border-radius:18px;width:min(420px,100%);box-shadow:0 20px 60px #0005;" onsubmit="secureLogin(event)">
+      <h2 style="font-size:22px;margin-bottom:5px;color:#064e3b;">Charoen Enterprises</h2><p style="font-size:13px;color:#475569;margin-bottom:18px;">Secure staff sign-in</p>
+      <label style="display:block;text-align:left;font-size:12px;font-weight:700;margin:10px 0 5px;">Username</label><input id="loginUsername" autocomplete="username" required style="width:100%;padding:12px;" />
+      <label style="display:block;text-align:left;font-size:12px;font-weight:700;margin:10px 0 5px;">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required style="width:100%;padding:12px;" />
+      <button class="btn btn-emerald" style="width:100%;justify-content:center;margin-top:16px;padding:12px;">Sign in securely</button><p id="loginError" style="color:#be123c;font-size:12px;margin-top:12px;"></p>
+    </form>
+  </div>
+  <script>
+    const PRICE_PER_LITER = 60;
+    const OWNER_PHONE_INTL = "254725411407";
+    const STORAGE_KEY = "charoen_enterprises_kenya_v4";
+
+    const defaultHerd = [
+      { id: "KE-01", name: "Bella", breed: "Friesian", status: "Milking (Preg 7m)", yield: 19.5, feedCost: 380, milker: "Peter Kamau" },
+      { id: "KE-02", name: "Zawadi", breed: "Ayrshire", status: "Milking (AI Confirmed)", yield: 16.0, feedCost: 340, milker: "John Ochieng" },
+      { id: "KE-03", name: "Baraka", breed: "Friesian", status: "Milking", yield: 18.5, feedCost: 370, milker: "Peter Kamau" },
+      { id: "KE-04", name: "Neema", breed: "Guernsey", status: "Milking", yield: 14.0, feedCost: 310, milker: "Mary Wanjiku" },
+      { id: "KE-05", name: "Furaha", breed: "Jersey", status: "Withdrawal (Mastitis)", yield: 0.0, feedCost: 260, milker: "N/A" },
+      { id: "KE-06", name: "Amani", breed: "Friesian", status: "Milking", yield: 15.5, feedCost: 335, milker: "David Kiprop" },
+      { id: "KE-07", name: "Tumaini", breed: "Ayrshire", status: "Milking", yield: 15.0, feedCost: 330, milker: "John Ochieng" },
+      { id: "KE-08", name: "Rehema", breed: "Friesian", status: "Milking", yield: 17.5, feedCost: 360, milker: "Peter Kamau" },
+      { id: "KE-09", name: "Imani", breed: "Friesian", status: "Milking", yield: 18.0, feedCost: 365, milker: "David Kiprop" },
+      { id: "KE-10", name: "Subira", breed: "Ayrshire", status: "Milking", yield: 14.5, feedCost: 320, milker: "Mary Wanjiku" },
+      { id: "KE-11", name: "Malaika", breed: "Guernsey", status: "Milking", yield: 13.0, feedCost: 300, milker: "John Ochieng" },
+      { id: "KE-12", name: "Upendo", breed: "Friesian", status: "Milking", yield: 17.0, feedCost: 355, milker: "Peter Kamau" },
+      { id: "KE-13", name: "Pendo", breed: "Jersey", status: "Milking", yield: 12.5, feedCost: 295, milker: "Mary Wanjiku" },
+      { id: "KE-14", name: "Wema", breed: "Friesian", status: "Milking", yield: 16.5, feedCost: 350, milker: "David Kiprop" },
+      { id: "KE-15", name: "Sifa", breed: "Ayrshire", status: "Milking (AI Due)", yield: 15.0, feedCost: 330, milker: "John Ochieng" },
+      { id: "KE-16", name: "Hekima", breed: "Friesian", status: "Milking", yield: 14.5, feedCost: 320, milker: "Peter Kamau" },
+      { id: "KE-17", name: "Raha", breed: "Friesian", status: "Milking", yield: 16.5, feedCost: 350, milker: "David Kiprop" },
+      { id: "KE-18", name: "Tausi", breed: "Ayrshire", status: "Withdrawal (Foot Rot)", yield: 0.0, feedCost: 260, milker: "N/A" },
+      { id: "KE-19", name: "Kito", breed: "Friesian", status: "Milking", yield: 15.5, feedCost: 335, milker: "Mary Wanjiku" },
+      { id: "KE-20", name: "Nyota", breed: "Guernsey", status: "Milking", yield: 13.5, feedCost: 305, milker: "John Ochieng" },
+      { id: "KE-21", name: "Zuri", breed: "Friesian", status: "Dry (Steaming Up)", yield: 0.0, feedCost: 250, milker: "N/A" },
+      { id: "KE-22", name: "Almasi", breed: "Ayrshire", status: "Dry (Calving 12d)", yield: 0.0, feedCost: 270, milker: "N/A" },
+      { id: "KE-23", name: "Bahati", breed: "Friesian", status: "Dry (Steaming Up)", yield: 0.0, feedCost: 250, milker: "N/A" },
+      { id: "KE-24", name: "Lulu", breed: "Jersey", status: "Milking", yield: 12.0, feedCost: 290, milker: "Mary Wanjiku" },
+      { id: "KE-25", name: "Nuru", breed: "Friesian", status: "Milking", yield: 17.5, feedCost: 360, milker: "David Kiprop" }
+    ];
+
+    const defaultState = {
+      herd: defaultHerd,
+      employees: [],
+      costs: { feed: 8450, labor: 1800, vet: 750, utils: 600 },
+      doc: {
+        type: "TAX INVOICE",
+        client: "Brookside Cooling Plant / Local Dairy Co-op",
+        ref: "KDK 412M | +254 700 000 000",
+        mpesa: "M-Pesa 0725411407 (Ref: SL92K8P)",
+        items: [
+          { desc: "Fresh Raw Chilled Milk (Grade A — Daily Dispatch)", qty: 312, price: 60 },
+          { desc: "Stainless Aluminum Milk Cans (50L Returnable)", qty: 7, price: 0 }
+        ]
+      },
+      history: [
+        { date: "Nov 25", liters: 298.0, profit: 6280 },
+        { date: "Nov 26", liters: 304.5, profit: 6670 },
+        { date: "Nov 27", liters: 301.0, profit: 6460 },
+        { date: "Nov 28", liters: 315.0, profit: 7300 },
+        { date: "Nov 29", liters: 309.5, profit: 6970 },
+        { date: "Nov 30", liters: 314.0, profit: 7240 }
+      ]
+    };
+
+    let state = JSON.parse(JSON.stringify(defaultState));
+    if (!Array.isArray(state.milkingRecords)) state.milkingRecords = [];
+    if (!Array.isArray(state.employees)) state.employees = [];
+    let currentRole = "milker";
+    let signedInUser = null;
+    let pendingRole = "owner";
+    let activeDashboardSection = "overview";
+
+    async function saveState() {
+      if (!signedInUser || !["owner","manager"].includes(currentRole)) return;
+      try { await fetch("/api/state", {method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({section:"overview",state})}); }
+      catch(e) { console.error("Could not save to secure server",e); }
+    }
+
+    async function secureLogin(e) {
+      e.preventDefault(); document.getElementById("loginError").textContent="";
+      try {
+        const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:document.getElementById("loginUsername").value,password:document.getElementById("loginPassword").value})});
+        const d=await r.json(); if(!r.ok) throw Error(d.error||"Sign in failed");
+        signedInUser=d.user; currentRole=d.user.role;
+        document.getElementById("secureLogin").style.display="none";
+        document.getElementById("roleSelect").value=currentRole;
+        if(["owner","manager"].includes(currentRole)) { const sr=await fetch("/api/state"); if(sr.ok){const sd=await sr.json();if(sd.state)state=sd.state;} }
+        initControls(); renderAll(); applyRoleVisibility();
+        document.getElementById("loginPassword").value="";
+        addSecureHeader(); loadSecureUsers();
+      } catch(err) { document.getElementById("loginError").textContent=err.message; }
+    }
+    function addSecureHeader(){
+      const box=document.querySelector(".header-actions");
+      if(document.getElementById("secureUserLabel"))document.getElementById("secureUserLabel").remove();
+      const label=document.createElement("span");label.id="secureUserLabel";label.style.cssText="color:white;font-size:12px;font-weight:700;padding:6px;";label.textContent=`${signedInUser.name} · ${signedInUser.role.toUpperCase()}`;box.prepend(label);
+      if(!document.getElementById("logoutButton")){const b=document.createElement("button");b.id="logoutButton";b.className="btn btn-dark";b.textContent="Sign out";b.onclick=async()=>{await fetch("/api/logout",{method:"POST"});location.reload();};box.appendChild(b);}
+    }
+
+    function resetAllData() {
+      if (confirm("Reset all Charoen Enterprises records, costs, and invoices back to default?")) {
+        state = JSON.parse(JSON.stringify(defaultState));
+        saveState();
+        initControls();
+        renderAll();
+      }
+    }
+
+    function initControls() {
+      const select = document.getElementById("cowSelect");
+      select.innerHTML = "";
+      state.herd.forEach(c => {
+        const locked = c.status.includes("Withdrawal") || c.status.includes("Dry");
+        const opt = document.createElement("option");
+        opt.value = c.id;
+        opt.disabled = locked;
+        opt.text = `${c.id} | ${c.name} (${c.breed})${locked ? " [" + c.status + "]" : ""}`;
+        select.appendChild(opt);
+      });
+
+      document.getElementById("milkingDate").value = new Date().toISOString().slice(0,10);
+      updateSelectedCowBreed();
+      renderMilkingLog();
+      document.getElementById("costFeed").value = state.costs.feed;
+      document.getElementById("costLabor").value = state.costs.labor;
+      document.getElementById("costVet").value = state.costs.vet;
+      document.getElementById("costUtils").value = state.costs.utils;
+
+      document.getElementById("docType").value = state.doc.type;
+      document.getElementById("docClient").value = state.doc.client;
+      document.getElementById("docRef").value = state.doc.ref;
+      document.getElementById("docMpesaRef").value = state.doc.mpesa;
+    }
+
+    function handleRoleChange() { if(signedInUser) document.getElementById("roleSelect").value=currentRole; }
+    function verifyPin() { alert("Role changes are managed by HR and require a new sign-in."); }
+    function cancelPin() { document.getElementById("pinModal").style.display="none"; }
+
+    const ROLE_ACCESS = {
+      owner: ["secAdvisory","secMilking","secSupplies","secChart","secWhatsapp","secFinance","secFeed","secHR"],
+      manager: ["secAdvisory","secMilking","secSupplies","secChart","secWhatsapp","secFinance","secFeed","secHR"],
+      milker: ["secMilking"],
+      vet: ["secMilking","secFeed"],
+      supplies: ["secSupplies","secFeed"],
+      finance: ["secAdvisory","secFinance","secChart"],
+      hr: ["secHR"]
+    };
+
+    function applyRoleVisibility() {
+      const allowed = ROLE_ACCESS[currentRole] || [];
+      ["secAdvisory","secMilking","secSupplies","secChart","secWhatsapp","secFinance","secFeed","secHR"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("section-hidden", !allowed.includes(id));
+      });
+      document.querySelectorAll(".side-nav button").forEach(btn => {
+        const target = btn.getAttribute("onclick").match(/'([^']+)'/)[1];
+        const permitted = target === "overview" ? allowed.includes("secAdvisory") : allowed.includes(target);
+        btn.style.display = permitted ? "" : "none";
+      });
+      document.getElementById("roleSelect").value = currentRole;
+      const leadership = currentRole === "owner" || currentRole === "manager";
+      document.getElementById("kpiOverview").classList.toggle("section-hidden", !leadership && currentRole !== "finance");
+      ["archiveAction","exportAction","resetAction"].forEach(id => {
+        const el = document.getElementById(id); if (el) el.style.display = leadership ? "" : "none";
+      });
+      if (currentRole === "owner" || currentRole === "manager" || currentRole === "hr") renderEmployees();
+      showDashboardSection("overview", document.querySelector('.side-nav button'));
+    }
+
+    function showDashboardSection(id, button) {
+      activeDashboardSection = id;
+      const ids = ["secAdvisory","secMilking","secSupplies","secChart","secWhatsapp","secFinance","secFeed","secHR"];
+      const allowed = ROLE_ACCESS[currentRole] || [];
+      ids.forEach(sectionId => {
+        const el = document.getElementById(sectionId);
+        if (!el) return;
+        const overview = id === "overview" && ["secAdvisory","secWhatsapp"].includes(sectionId);
+        el.classList.toggle("section-hidden", !allowed.includes(sectionId) || !(id === "overview" ? overview : sectionId === id));
+      });
+      document.querySelectorAll(".side-nav button").forEach(b => b.classList.remove("active"));
+      if (button) button.classList.add("active");
+      if (id === "overview" && !allowed.includes("secAdvisory")) {
+        const first = ids.find(x => allowed.includes(x));
+        if (first) showDashboardSection(first, document.querySelector(`.side-nav button[onclick*="${first}"]`));
+      }
+    }
+
+    async function createSecureUser(e){
+      e.preventDefault(); if(!signedInUser || !["owner","manager","hr"].includes(currentRole))return alert("Only HR or management can create staff accounts.");
+      const payload={name:document.getElementById("accountName").value.trim(),username:document.getElementById("accountUsername").value.trim(),password:document.getElementById("accountPassword").value,role:document.getElementById("accountRole").value};
+      try{const r=await fetch("/api/users",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw Error(d.error);alert("Secure account created. Give the username and temporary password to the employee privately.");e.target.reset();loadSecureUsers();}
+      catch(err){alert(err.message);}
+    }
+    async function loadSecureUsers(){
+      if(!signedInUser||!["owner","manager","hr"].includes(currentRole))return;
+      try{const r=await fetch("/api/users");const d=await r.json();if(!r.ok)throw Error(d.error);document.getElementById("secureUsersBody").innerHTML=d.users.map(u=>`<tr><td>${escapeHtml(u.username)}</td><td>${escapeHtml(u.name)}</td><td>${u.role}</td><td>${u.active?"Active":"Disabled"}</td><td><button class="btn btn-indigo" onclick="resetStaffPassword('${u.id}')">Reset password</button> <button class="btn btn-rose" onclick="toggleStaff('${u.id}',${!u.active})">${u.active?"Disable":"Enable"}</button></td></tr>`).join("");}
+      catch(err){console.warn(err.message);}
+    }
+    function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+    async function resetStaffPassword(id){const pw=prompt("Enter a new password (at least 12 characters):");if(!pw)return;if(pw.length<12)return alert("Password must be at least 12 characters.");const r=await fetch(`/api/users/${id}/reset-password`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:pw})});const d=await r.json();alert(r.ok?"Password reset successfully.":d.error);}
+    async function toggleStaff(id,active){const r=await fetch(`/api/users/${id}`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({active})});const d=await r.json();if(!r.ok)alert(d.error);loadSecureUsers();}
+    async function viewAudit(){try{const r=await fetch("/api/audit"),d=await r.json();if(!r.ok)throw Error(d.error);document.getElementById("auditBody").innerHTML=d.audit.map(a=>`<tr><td>${escapeHtml(a.at)}</td><td>${escapeHtml(a.user)}</td><td>${escapeHtml(a.action)}</td><td>${escapeHtml(a.detail)}</td></tr>`).join("");document.getElementById("auditPanel").style.display="block";}catch(e){alert(e.message);}}
+
+    function addEmployee(e) {
+      e.preventDefault();
+      if (!["owner","manager","hr"].includes(currentRole)) return alert("Only HR, Owner or Manager can assign employee roles.");
+      const name = document.getElementById("hrEmployeeName").value.trim();
+      const staffId = document.getElementById("hrEmployeeId").value.trim() || `CE-${String(Date.now()).slice(-5)}`;
+      const department = document.getElementById("hrDepartment").value;
+      const role = document.getElementById("hrRole").value;
+      const existing = state.employees.findIndex(x => x.staffId.toLowerCase() === staffId.toLowerCase());
+      const employee = { staffId, name, department, role };
+      if (existing >= 0) state.employees[existing] = employee; else state.employees.push(employee);
+      saveState(); renderEmployees(); e.target.reset();
+    }
+
+    function renderEmployees() {
+      const body = document.getElementById("hrEmployeesBody");
+      if (!body) return;
+      body.innerHTML = (state.employees || []).map((emp,i) => {
+        const roleName = {owner:"Owner",manager:"Farm Manager",milker:"Milking Staff",vet:"Vet & Breeding",supplies:"Supplies & Dispatch",finance:"Finance Officer",hr:"HR Officer"}[emp.role] || emp.role;
+        const access = emp.role === "owner" || emp.role === "manager" ? "All sections" : (ROLE_ACCESS[emp.role] || []).map(x => x.replace("sec","")).join(", ") || "No sections";
+        return `<tr><td>${emp.staffId}</td><td>${emp.name}</td><td>${emp.department}</td><td>${roleName}</td><td>${access}</td><td><button class="btn btn-rose" onclick="removeEmployee(${i})">Remove</button></td></tr>`;
+      }).join("") || '<tr><td colspan="6" style="text-align:center;color:#64748b;">No employees assigned yet.</td></tr>';
+    }
+
+    function removeEmployee(i) {
+      if (!["owner","manager","hr"].includes(currentRole)) return alert("Not authorised.");
+      if (confirm("Remove this employee record?")) { state.employees.splice(i,1); saveState(); renderEmployees(); }
+    }
+
+    function updateCosts() {
+      state.costs.feed = parseFloat(document.getElementById("costFeed").value) || 0;
+      state.costs.labor = parseFloat(document.getElementById("costLabor").value) || 0;
+      state.costs.vet = parseFloat(document.getElementById("costVet").value) || 0;
+      state.costs.utils = parseFloat(document.getElementById("costUtils").value) || 0;
+      saveState();
+      renderAll();
+    }
+
+    function generateAdvice(totalLiters, netProfit, breakevenLiters, milkingCount, topCow) {
+      const avg = milkingCount ? totalLiters / milkingCount : 0;
+      if (netProfit >= 5000) {
+        return `PROFITABLE: Herd averages ${avg.toFixed(1)} L/cow (Top: ${topCow.id} ${topCow.name} @ ${topCow.yield}L). Maintain 1kg Dairy Meal per 2.5L above 7L, and clear KE-05 & KE-18 withdrawal locks promptly to recover +KES 1,620/day.`;
+      } else if (netProfit > 0) {
+        return `SLIM PROFIT MARGIN: Net profit is positive (+KES ${netProfit.toLocaleString()}), just ${(totalLiters - breakevenLiters).toFixed(1)}L above breakeven. Trim concentrates on cows below 9L/day and increase home-grown Napier/silage.`;
+      } else {
+        return `LOSS WARNING: Today's yield (${totalLiters.toFixed(1)}L) is ${(breakevenLiters - totalLiters).toFixed(1)}L BELOW your ${breakevenLiters.toFixed(1)}L breakeven point. Audit feed waste, mastitis cases, and milker shift logs immediately.`;
+      }
+    }
+
+    function renderAll() {
+      const totalDailyCost = state.costs.feed + state.costs.labor + state.costs.vet + state.costs.utils;
+      const breakevenLiters = totalDailyCost / PRICE_PER_LITER;
+
+      let totalLiters = 0;
+      let milkingCount = 0;
+      let dryCount = 0;
+      let withdrawalCount = 0;
+
+      const ranked = [...state.herd].map(c => {
+        const rev = c.yield * PRICE_PER_LITER;
+        const net = rev - c.feedCost;
+        return { ...c, rev, net };
+      }).sort((a, b) => b.net - a.net);
+
+      const tbody = document.getElementById("herdTableBody");
+      tbody.innerHTML = "";
+
+      ranked.forEach((c, idx) => {
+        totalLiters += c.yield;
+        if (c.status.startsWith("Milking")) milkingCount++;
+        else if (c.status.startsWith("Dry")) dryCount++;
+        else withdrawalCount++;
+
+        const badgeClass = c.status.includes("Withdrawal")
+          ? "pill-rose"
+          : c.status.includes("Dry")
+          ? "pill-amber"
+          : "pill-green";
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>#${idx + 1} ${c.id} ${c.name}</strong></td>
+            <td>${c.breed}</td>
+            <td><span class="pill ${badgeClass}">${c.status}</span></td>
+            <td class="text-right text-green">${c.yield.toFixed(1)} L</td>
+            <td class="text-right">${c.rev.toLocaleString()}</td>
+            <td class="text-right">${c.feedCost.toLocaleString()}</td>
+            <td class="text-right ${c.net >= 0 ? 'text-green' : 'text-rose'}">${c.net >= 0 ? '+' : ''}${c.net.toLocaleString()}</td>
+            <td>${c.milker}</td>
+          </tr>
+        `;
+      });
+
+      const grossRev = totalLiters * PRICE_PER_LITER;
+      const netProfit = grossRev - totalDailyCost;
+      const monthlyProfit = netProfit * 30;
+      const topCow = ranked;
+      const advice = generateAdvice(totalLiters, netProfit, breakevenLiters, milkingCount, topCow);
+
+      document.getElementById("kpiHerdStatus").innerText = `${milkingCount} Milking | ${dryCount} Dry`;
+      document.getElementById("kpiWithdrawal").innerText = `${withdrawalCount} Cows in KDB Withdrawal Lock`;
+      document.getElementById("kpiLiters").innerText = `${totalLiters.toFixed(1)} L`;
+      document.getElementById("kpiAvg").innerText = `Avg: ${(totalLiters / (milkingCount || 1)).toFixed(1)} L / milking cow`;
+      document.getElementById("kpiRevenue").innerText = `KES ${grossRev.toLocaleString()}`;
+      document.getElementById("kpiTopCow").innerText = `${topCow.id} ${topCow.name} (${topCow.yield}L)`;
+      document.getElementById("kpiTopCowSub").innerText = `+KES ${topCow.net.toLocaleString()} net over feed cost`;
+
+      const banner = document.getElementById("secAdvisory");
+      const badge = document.getElementById("profitBadge");
+      if (netProfit >= 0) {
+        banner.classList.remove("loss");
+        badge.className = "pill pill-green";
+        badge.innerText = "PROFITABLE OPERATION";
+      } else {
+        banner.classList.add("loss");
+        badge.className = "pill pill-rose";
+        badge.innerText = "LOSS ALERT — BELOW BREAKEVEN";
+      }
+
+      document.getElementById("adviceHeadline").innerText = `Daily Net ${netProfit >= 0 ? 'Profit' : 'Loss'}: ${netProfit >= 0 ? '+' : ''}KES ${netProfit.toLocaleString()}`;
+      document.getElementById("adviceDetail").innerText = advice;
+      document.getElementById("advRev").innerText = `KES ${grossRev.toLocaleString()}`;
+      document.getElementById("advCost").innerText = `KES ${totalDailyCost.toLocaleString()}`;
+      document.getElementById("advBreakeven").innerText = `${breakevenLiters.toFixed(1)} L / day`;
+      document.getElementById("advMonthly").innerText = `KES ${monthlyProfit.toLocaleString()}`;
+
+      const msg = `*CHAROEN ENTERPRISES — KENYA (25 COWS)*
+` +
+        `Date: ${new Date().toLocaleDateString('en-KE')}
+` +
+        `Total Yield: ${totalLiters.toFixed(1)} L (${milkingCount} milking cows)
+` +
+        `Gross Revenue (@ KES 60/L): KES ${grossRev.toLocaleString()}
+` +
+        `Daily Operating Cost: KES ${totalDailyCost.toLocaleString()} (Breakeven: ${breakevenLiters.toFixed(1)}L)
+` +
+        `Net Daily Profit: KES ${netProfit.toLocaleString()} (Est. KES ${monthlyProfit.toLocaleString()}/mo)
+` +
+        `Top Cow: ${topCow.id} ${topCow.name} (${topCow.yield}L | +KES ${topCow.net} net)
+` +
+        `M-Pesa Account: 0725411407
+` +
+        `-----------------------------
+` +
+        `*AUTOMATED FARM ADVICE:*
+${advice}`;
+
+      document.getElementById("whatsappPreview").innerText = msg;
+      document.getElementById("autoAdviceLink").href = `https://wa.me/${OWNER_PHONE_INTL}?text=${encodeURIComponent(msg)}`;
+
+      renderDocument();
+      drawOfflineChart(totalLiters, breakevenLiters);
+      renderArchiveList();
+    }
+
+    function updateSelectedCowBreed() {
+      const cow = state.herd.find(c => c.id === document.getElementById("cowSelect").value);
+      document.getElementById("breedDisplay").value = cow ? cow.breed : "";
+    }
+
+    function renderMilkingLog() {
+      const date = document.getElementById("milkingDate").value || new Date().toISOString().slice(0,10);
+      const records = state.milkingRecords.filter(r => r.date === date);
+      const total = records.reduce((sum, r) => sum + Number(r.liters || 0), 0);
+      document.getElementById("dailyMilkTotal").innerText = `${total.toFixed(1)} L`;
+      document.getElementById("dailyMilkDate").innerText = date;
+      document.getElementById("milkingLogBody").innerHTML = records.length ? records.map(r =>
+        `<tr><td>${r.date}</td><td>${r.session}</td><td><strong>${r.cowName}</strong> (${r.cowId})</td><td>${r.breed}</td><td class="text-right">${Number(r.liters).toFixed(1)} L</td><td>${r.milker}</td></tr>`
+      ).join("") : '<tr><td colspan="6" style="text-align:center;color:var(--slate-500);">No milking records entered for this date.</td></tr>';
+    }
+
+    function addMilkingRecord(e) {
+      e.preventDefault();
+      const cowId = document.getElementById("cowSelect").value;
+      const liters = parseFloat(document.getElementById("litersInput").value);
+      const milker = document.getElementById("milkerSelect").value;
+      const date = document.getElementById("milkingDate").value;
+      const session = document.getElementById("sessionSelect").value;
+      const cow = state.herd.find(c => c.id === cowId);
+      if (!cow || !date || !Number.isFinite(liters) || liters <= 0) return;
+      state.milkingRecords.push({ date, session, cowId: cow.id, cowName: cow.name, breed: cow.breed, liters, milker });
+      cow.yield = liters;
+      cow.milker = milker;
+      document.getElementById("litersInput").value = "";
+      saveState();
+      renderMilkingLog();
+      renderAll();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const dateInput = document.getElementById("milkingDate");
+      if (dateInput) dateInput.addEventListener("change", renderMilkingLog);
+    });
+
+    function fillPresetItem() {
+      const val = document.getElementById("presetItem").value;
+      if (!val) return;
+      const [desc, price] = val.split("|");
+      document.getElementById("itemDesc").value = desc;
+      document.getElementById("itemPrice").value = price;
+      document.getElementById("itemQty").value = 1;
+    }
+
+    function addDocItem(e) {
+      e.preventDefault();
+      state.doc.items.push({
+        desc: document.getElementById("itemDesc").value,
+        qty: parseFloat(document.getElementById("itemQty").value),
+        price: parseFloat(document.getElementById("itemPrice").value)
+      });
+      document.getElementById("itemDesc").value = "";
+      document.getElementById("itemQty").value = "";
+      document.getElementById("itemPrice").value = "";
+      document.getElementById("presetItem").value = "";
+      saveState();
+      renderDocument();
+    }
+
+    function removeDocItem(i) {
+      state.doc.items.splice(i, 1);
+      saveState();
+      renderDocument();
+    }
+
+    function saveAndRenderDoc() {
+      state.doc.type = document.getElementById("docType").value;
+      state.doc.client = document.getElementById("docClient").value;
+      state.doc.ref = document.getElementById("docRef").value;
+      state.doc.mpesa = document.getElementById("docMpesaRef").value;
+      saveState();
+      renderDocument();
+    }
+
+    function renderDocument() {
+      const isDN = state.doc.type === "DELIVERY NOTE";
+      document.getElementById("previewDocTitle").innerText = state.doc.type;
+      document.getElementById("previewDocDate").innerText = `Date: ${new Date().toLocaleDateString('en-KE')}`;
+      document.getElementById("previewClient").innerText = state.doc.client || "Client";
+      document.getElementById("previewRef").innerText = state.doc.ref;
+      document.getElementById("previewMpesa").innerText = state.doc.mpesa;
+
+      document.querySelectorAll(".doc-price-col").forEach(el => {
+        el.style.display = isDN ? "none" : "table-cell";
+      });
+      document.getElementById("docTotalsBlock").style.display = isDN ? "none" : "flex";
+      document.getElementById("docTotalLabel").innerText = state.doc.type === "OFFICIAL RECEIPT" ? "Total Paid:" : "Total Due:";
+
+      const tbody = document.getElementById("docItemsBody");
+      tbody.innerHTML = "";
+      let subtotal = 0;
+
+      state.doc.items.forEach((it, i) => {
+        const line = it.qty * it.price;
+        subtotal += line;
+        tbody.innerHTML += `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${it.desc}</strong></td>
+            <td class="text-right">${it.qty}</td>
+            <td class="text-right" style="display:${isDN ? 'none' : 'table-cell'}">${it.price.toLocaleString()}</td>
+            <td class="text-right text-green" style="display:${isDN ? 'none' : 'table-cell'}">${line.toLocaleString()}</td>
+            <td class="no-print" style="text-align:center;"><button onclick="removeDocItem(${i})" style="color:var(--rose-600); background:none; border:none; cursor:pointer; font-weight:700;">X</button></td>
+          </tr>
+        `;
+      });
+
+      document.getElementById("docSubtotal").innerText = `KES ${subtotal.toLocaleString()}`;
+      document.getElementById("docGrandTotal").innerText = `KES ${subtotal.toLocaleString()}`;
+    }
+
+    function sendDocWhatsApp() {
+      const isDN = state.doc.type === "DELIVERY NOTE";
+      const lines = state.doc.items.map((it, i) => `${i + 1}. ${it.desc} x ${it.qty}${!isDN ? ' (@ KES ' + it.price + ')' : ''}`).join("\n");
+      const total = document.getElementById("docGrandTotal").innerText;
+      const msg = `*CHAROEN ENTERPRISES — ${state.doc.type}*\n` +
+        `Date: ${new Date().toLocaleDateString('en-KE')}\n` +
+        `Recipient: ${state.doc.client}\n` +
+        `-----------------------------\n${lines}\n-----------------------------\n` +
+        `${!isDN ? 'Amount: ' + total + '\n' : ''}` +
+        `Payment / Ref: ${state.doc.mpesa}\n` +
+        `M-Pesa & Enquiries: 0725411407`;
+      window.open(`https://wa.me/${OWNER_PHONE_INTL}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function sendWhatsApp() {
+      const text = encodeURIComponent(document.getElementById("whatsappPreview").innerText);
+      window.open(`https://wa.me/${OWNER_PHONE_INTL}?text=${text}`, "_blank");
+    }
+
+    function archiveToday() {
+      const totalLiters = state.herd.reduce((s, c) => s + c.yield, 0);
+      const totalCost = state.costs.feed + state.costs.labor + state.costs.vet + state.costs.utils;
+      const net = totalLiters * PRICE_PER_LITER - totalCost;
+      const label = new Date().toLocaleDateString('en-KE', { month: 'short', day: 'numeric' });
+      state.history.push({ date: label, liters: totalLiters, profit: net });
+      if (state.history.length > 14) state.history.shift();
+      saveState();
+      renderAll();
+      alert(`Archived ${label}: ${totalLiters.toFixed(1)} L (Net Profit: KES ${net.toLocaleString()})`);
+    }
+
+    function renderArchiveList() {
+      const recent = state.history.slice(-5).map(h => `${h.date}: ${h.liters.toFixed(1)}L (KES ${h.profit.toLocaleString()})`).join(" | ");
+      document.getElementById("archiveList").innerHTML = `<strong>Recent Archived Days:</strong> ${recent}`;
+    }
+
+    function drawOfflineChart(todayLiters, breakevenLiters) {
+      const canvas = document.getElementById("productionCanvas");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const pts = [...state.history.slice(-6).map(x => ({ label: x.date, val: x.liters })), { label: "Today", val: todayLiters }];
+      const maxVal = Math.max(360, breakevenLiters + 40, ...pts.map(p => p.val + 25));
+      const padL = 48, padR = 20, padT = 20, padB = 32;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      // Grid lines
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 1;
+      ctx.font = "11px sans-serif";
+      ctx.fillStyle = "#64748b";
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (plotH * i) / 4;
+        const val = Math.round(maxVal - (maxVal * i) / 4);
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(w - padR, y);
+        ctx.stroke();
+        ctx.fillText(val + "L", 6, y + 4);
+      }
+
+      // Breakeven line
+      const beY = padT + plotH - (breakevenLiters / maxVal) * plotH;
+      ctx.save();
+      ctx.strokeStyle = "#e11d48";
+      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(padL, beY);
+      ctx.lineTo(w - padR, beY);
+      ctx.stroke();
+      ctx.fillStyle = "#e11d48";
+      ctx.fillText(`Breakeven (${breakevenLiters.toFixed(1)}L)`, padL + 8, beY - 6);
+      ctx.restore();
+
+      // Actual yield line
+      ctx.strokeStyle = "#047857";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      pts.forEach((p, idx) => {
+        const x = padL + (plotW * idx) / (pts.length - 1);
+        const y = padT + plotH - (p.val / maxVal) * plotH;
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Points and labels
+      pts.forEach((p, idx) => {
+        const x = padL + (plotW * idx) / (pts.length - 1);
+        const y = padT + plotH - (p.val / maxVal) * plotH;
+        ctx.fillStyle = "#047857";
+        ctx.beginPath();
+        ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#0f172a";
+        ctx.fillText(p.val.toFixed(0) + "L", x - 12, y - 9);
+        ctx.fillStyle = "#475569";
+        ctx.fillText(p.label, x - 16, h - 10);
+      });
+    }
+
+    function exportCSV() {
+      let csv = "Tag,Name,Breed,Status,Yield_Liters,Revenue_KES,Feed_Cost_KES,Net_Profit_KES,Milker\n";
+      state.herd.forEach(c => {
+        const rev = c.yield * PRICE_PER_LITER;
+        const net = rev - c.feedCost;
+        csv += `${c.id},"${c.name}",${c.breed},"${c.status}",${c.yield},${rev},${c.feedCost},${net},"${c.milker}"\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Charoen_Enterprises_Herd_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    }
+
+    // Authentication is required before application data is loaded.
+    document.getElementById("roleSelect").value="milker";
+    fetch("/api/me").then(r=>r.json()).then(d=>{ if(d.user){ signedInUser=d.user; currentRole=d.user.role; document.getElementById("secureLogin").style.display="none"; document.getElementById("roleSelect").value=currentRole; return ["owner","manager"].includes(currentRole)?fetch("/api/state").then(r=>r.json()).then(x=>{if(x.state)state=x.state;}):null; } }).then(()=>{if(signedInUser){initControls();renderAll();applyRoleVisibility();addSecureHeader();loadSecureUsers();}}).catch(()=>{});
+  </script>
+</body>
+</html>
